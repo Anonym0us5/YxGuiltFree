@@ -10,7 +10,7 @@ next-env.d.ts
 .env*
 
 # raw source downloads (the site uses the optimized copies in public/media)
-content/
+/content/
 
 # internal brief and old screenshot rounds
 CLAUDE.md
