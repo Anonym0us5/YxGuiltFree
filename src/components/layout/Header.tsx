@@ -15,7 +15,7 @@ export function Header() {
   const { openMenu } = useUI();
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > window.innerHeight * 0.55);
+    const onScroll = () => setCompact(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

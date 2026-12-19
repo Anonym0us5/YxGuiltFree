@@ -20,6 +20,7 @@ export const media = {
   weddingCart: m("wedding-cart.mp4", "Y's coffee station at a wedding, with guests in festive dress", 600, 774, "wedding-cart-poster.webp"),
   karaoke: m("karaoke.mp4", "A guest singing into a microphone at a busy evening event", 540, 960, "karaoke-poster.webp"),
 
+  heroLatte: m("hero-latte.webp", "Y's iced latte with its orange lid and leather Y charm", 567, 718),
   cupsCharms: m("cups-charms.webp", "A barista holding two iced coffees with orange Y lids and leather Y charms", 1080, 1440),
   icedLatte: m("drink-iced-latte.webp", "An iced coffee layered over milk, with Y's orange lid and charm", 720, 860),
   pour: m("drink-pour.webp", "Chocolate sauce pouring into an iced drink tagged with a Y charm", 720, 840),
@@ -35,6 +36,7 @@ export const media = {
   houseRules: m("sign-1.webp", "Y's illustrated basement house rules sign: games, arcade, PS, pool and karaoke", 900, 1124),
   dearBoys: m("sign-2.webp", "Y's playful wall sign, signed off 'Love, Y'", 900, 1124),
   headsUp: m("sign-3.webp", "Y's illustrated 'Heads up!' wall sign about seating", 900, 1124),
+  founder: m("founder.webp", "Yashma Gill, founder of Y × GuiltFree, holding an iced coffee with a Y charm at an evening event", 900, 1200),
   mascot: m("mascot.webp", "Y × GuiltFree's logo artwork: an orange y with its pink sunglasses-wearing friend on a checkerboard floor", 1080, 1080),
 
   // Food photography from Unsplash (Unsplash License: free to use, no attribution required).

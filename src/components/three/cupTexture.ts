@@ -100,27 +100,91 @@ export function drawCupTexture(d: CupDesign): HTMLCanvasElement {
   g.textAlign = "center";
   g.fillText("guiltfree", W / 2, 400);
 
-  // paper grain
+  // Paper: fine fibre noise plus a faint vertical seam where the wrap overlaps (at the back).
   const img = g.getImageData(0, 0, W, H);
   for (let i = 0; i < img.data.length; i += 4) {
-    const n = (Math.random() - 0.5) * 14;
+    const n = (Math.random() - 0.5) * 9;
     img.data[i] += n;
     img.data[i + 1] += n;
     img.data[i + 2] += n;
   }
   g.putImageData(img, 0, 0);
+  const seam = g.createLinearGradient(0, 0, 14, 0);
+  seam.addColorStop(0, "rgba(0,0,0,.18)");
+  seam.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = seam;
+  g.fillRect(0, 0, 14, H);
+  // printed paper never reaches pure flat colour at the rim and base
+  const shade = g.createLinearGradient(0, 0, 0, H);
+  shade.addColorStop(0, "rgba(0,0,0,.10)");
+  shade.addColorStop(0.08, "rgba(0,0,0,0)");
+  shade.addColorStop(0.92, "rgba(0,0,0,0)");
+  shade.addColorStop(1, "rgba(0,0,0,.12)");
+  g.fillStyle = shade;
+  g.fillRect(0, 0, W, H);
   return c;
 }
 
-export function drawShadowTexture(): HTMLCanvasElement {
+/** Grayscale fibre map used as a bump map so the paper catches light unevenly. */
+export function drawPaperBump(): HTMLCanvasElement {
+  const W = 512, H = 256;
   const c = document.createElement("canvas");
-  c.width = c.height = 128;
+  c.width = W;
+  c.height = H;
   const g = c.getContext("2d")!;
-  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, "rgba(48,26,19,.55)");
-  gr.addColorStop(0.5, "rgba(48,26,19,.2)");
-  gr.addColorStop(1, "rgba(48,26,19,0)");
-  g.fillStyle = gr;
-  g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "#808080";
+  g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) {
+    const x = Math.random() * W, y = Math.random() * H, l = 4 + Math.random() * 14;
+    g.strokeStyle = `rgba(${Math.random() > 0.5 ? "255,255,255" : "0,0,0"},${0.05 + Math.random() * 0.08})`;
+    g.lineWidth = 0.6 + Math.random() * 0.8;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + l * Math.cos(i), y + l * Math.sin(i) * 0.4);
+    g.stroke();
+  }
+  return c;
+}
+
+/** Pebbled leather grain for the charm. */
+export function drawLeatherBump(): HTMLCanvasElement {
+  const S = 256;
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#808080";
+  g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 1400; i++) {
+    const x = Math.random() * S, y = Math.random() * S, r = 1.2 + Math.random() * 2.8;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, "rgba(255,255,255,.35)");
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill();
+  }
+  return c;
+}
+
+/** Two-part shadow: a tight dark contact ring under the base and a soft wide falloff. */
+export function drawShadowTexture(): HTMLCanvasElement {
+  const S = 256, m = S / 2;
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d")!;
+  const soft = g.createRadialGradient(m, m, 0, m, m, m);
+  soft.addColorStop(0, "rgba(40,22,14,.42)");
+  soft.addColorStop(0.45, "rgba(40,22,14,.16)");
+  soft.addColorStop(1, "rgba(40,22,14,0)");
+  g.fillStyle = soft;
+  g.fillRect(0, 0, S, S);
+  const contact = g.createRadialGradient(m, m, m * 0.3, m, m, m * 0.42);
+  contact.addColorStop(0, "rgba(20,10,6,.75)");
+  contact.addColorStop(1, "rgba(20,10,6,0)");
+  g.fillStyle = contact;
+  g.beginPath();
+  g.arc(m, m, m * 0.42, 0, Math.PI * 2);
+  g.fill();
   return c;
 }

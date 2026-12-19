@@ -341,7 +341,7 @@ html.intro .intro-layer {
 }
 .intro-y {
   width: 100%;
-  animation: introMask 0.5s var(--ease-out) 0.2s both;
+  animation: introMask 0.45s var(--ease-out) 0.1s both;
 }
 .intro-charm {
   position: absolute;
@@ -349,7 +349,7 @@ html.intro .intro-layer {
   left: 33%;
   top: 92%;
   transform-origin: 50% 0;
-  animation: introSwing 1.4s var(--ease-out) 0.45s both;
+  animation: introSwing 1.2s var(--ease-out) 0.3s both;
 }
 .intro-word {
   font-family: var(--display);
@@ -358,7 +358,7 @@ html.intro .intro-layer {
   letter-spacing: -0.03em;
   color: var(--espresso);
   margin-top: 64px;
-  animation: introWord 0.5s var(--ease-out) 0.65s both;
+  animation: introWord 0.45s var(--ease-out) 0.45s both;
 }
 .intro-burst {
   position: absolute;

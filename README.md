@@ -35,7 +35,7 @@ for the cup collection.
 | Conversation charm | Tap the charm to flip it. Another question, Copy question, and Share (native share sheet where available, otherwise copies to the clipboard). Status messages only appear when the action actually worked. |
 | Social café | Real prints: the karaoke clip, the basement house-rules and "Love, Y" signs, a drink. The copy only uses facts printed on the brand's own signs (games, arcade, PlayStation, pool, karaoke). |
 | Catering | Night-time section with the real footage of Y's coffee station at a wedding opening through an arch, plus two stills. **Plan your event** opens a validated inquiry drawer that builds a preview you can copy. Nothing is sent anywhere. |
-| Our story | Typography-led founder section: a "Founded by Yashma Gill" credit and proposed brand copy (not a quotation). |
+| Our story | Arched portrait of Yashma Gill (supplied from the brand's Instagram) beside proposed brand copy (not a quotation). |
 | Life at Y | Editorial grid of real photos (no scroll pinning) with a lightbox: arrows, swipe, Escape. |
 | Visit | The brand's logo artwork as a framed print, address, Google Maps search link, Instagram, event shortcut. Hours and phone appear only when filled in. |
 | Footer | "Y NOT?", links, back to top, concept disclaimer. |
@@ -81,11 +81,12 @@ Still original or concept work:
 
 - **Fries photos** (`public/media/fries-main.webp`, `fries-top.webp`): Unsplash photos (Matthew Reyes, Sama Hosseini; Unsplash License, no attribution required). They show fries generally, not Zaki's Baingan Fries specifically: replace with Y's own photos before launch.
 - **Menu overlay art**: original illustrations.
-- **The eight cup designs** and personas: proposed artwork, not replicas of the real packaging.
+- **The eight cup designs** and personas: proposed artwork, not replicas of the real packaging. The section says so on the page ("Eight concept designs proposed for a collectible cup series").
 - **Conversation prompts**: written for the website; not the messages printed on the real charms.
 - **Unused illustrations** (`WeddingScene.tsx`, `Scenes.tsx`) remain in the repo but are no longer on the page.
 - **Hero charm questions**: drawn from the same concept prompts as the cup section.
-- **Founder section**: no founder photograph is used. The paragraph is proposed brand copy, not a quote.
+- **Founder photo** (`public/media/founder.webp`): supplied from the brand's Instagram; confirm usage with the brand before launch. The paragraph beside it is proposed brand copy, not a quote.
+- **Hero cutout** (`public/media/hero-latte.webp`): Y's iced latte cut out of a frame from the brand's own drinks reel.
 - **Concept: Iced Latte** in `products.ts` is marked `verified: false` and is excluded from the menu.
 - **Menu**: only the three publicly mentioned items (Specialty Coffee, Strawberry Matcha, Zaki's Baingan Fries) are shown, without prices.
 - **Inquiry categories and drink options**: proposed, subject to the brand's actual catering services.

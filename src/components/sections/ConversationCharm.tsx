@@ -32,7 +32,7 @@ export function ConversationCharm({ color = "#FF571B" }: { color?: string }) {
     gsap.timeline()
       .to(hang.current, { rotate: -16, duration: 0.25, ease: "power2.out" })
       .to(hang.current, { rotate: 0, duration: 0.9, ease: "elastic.out(1, .4)" })
-      .to(card.current, { scale: 1.12, z: 80, duration: 0.35, ease: "power2.out" }, 0.15)
+      .to(card.current, { scale: 1.05, z: 30, duration: 0.35, ease: "power2.out" }, 0.15)
       .to(card.current, { rotateY: 180, duration: 0.7, ease: "power3.inOut", onStart: () => setFlipped(true) }, 0.3)
       .to(card.current, { scale: 1, z: 0, duration: 0.4, ease: "power2.out" }, 0.85);
   };

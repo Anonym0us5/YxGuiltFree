@@ -65,6 +65,15 @@ export function CupCollection() {
   const [index, setIndex] = useState(0);
   const { mode, small } = usePerformanceMode();
   const use3D = mode === "full" && !small;
+  // Only fetch and start the 3D scene when the visitor scrolls near it, so the first screen loads unhindered.
+  const stage = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!use3D || near || !stage.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "900px 0px" });
+    io.observe(stage.current);
+    return () => io.disconnect();
+  }, [use3D, near]);
   const d = cupDesigns[index];
   const onIndex = useCallback((i: number) => setIndex(i), []);
   const go = (delta: number) => setIndex((i) => (i + delta + cupDesigns.length) % cupDesigns.length);
@@ -96,11 +105,16 @@ export function CupCollection() {
           <span className="ln"><span>are you?</span></span>
         </h2>
         <p className="cups-sub serif-i">A little personality in every cup.</p>
+        <p className="cups-concept">Eight concept designs proposed for a collectible cup series.</p>
       </header>
 
-      <div className="cups-stage">
+      <div className="cups-stage" ref={stage}>
         <div className="cups-tint" aria-hidden />
-        {use3D ? <CupCarousel3D designs={cupDesigns} index={index} onIndex={onIndex} /> : <CssCarousel index={index} onIndex={onIndex} />}
+        {use3D ? (
+          near ? <CupCarousel3D designs={cupDesigns} index={index} onIndex={onIndex} /> : <div className="cups-loading"><YCup design={cupDesigns[index]} /></div>
+        ) : (
+          <CssCarousel index={index} onIndex={onIndex} />
+        )}
         <p className="cups-drag serif-i" aria-hidden>{use3D ? "drag to spin the collection" : "swipe through the collection"}</p>
       </div>
 
