@@ -79,7 +79,7 @@ cobalt, cream, ink, checkerboard) comes from the brand's logo illustration.
 
 Still original or concept work:
 
-- **Fries photos** (`public/media/fries-main.webp`, `fries-top.webp`): Creative Commons photos of eggplant fries from Flickr (whatleydude and Gary Soup, CC BY 2.0), shown with the required credit and a "representative photo, not Y's own serving" note. Replace with Y's own photos of Zaki's Baingan Fries before launch, then remove the credit line in `SignatureFood.tsx`.
+- **Fries photos** (`public/media/fries-main.webp`, `fries-top.webp`): Unsplash photos (Matthew Reyes, Sama Hosseini; Unsplash License, no attribution required). They show fries generally, not Zaki's Baingan Fries specifically: replace with Y's own photos before launch.
 - **Menu overlay art**: original illustrations.
 - **The eight cup designs** and personas: proposed artwork, not replicas of the real packaging.
 - **Conversation prompts**: written for the website; not the messages printed on the real charms.

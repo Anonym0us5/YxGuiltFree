@@ -58,12 +58,6 @@ export function SignatureFood() {
         <Sparkle className="f2-spark f2-spark-2" color="#FF3E9A" />
       </div>
 
-      <p className="f2-credit">
-        Representative photos of eggplant fries, not Y&apos;s own serving. Photos:{" "}
-        <a href={main.credit.url} target="_blank" rel="noopener noreferrer">{main.credit.author}</a> and{" "}
-        <a href={top.credit.url} target="_blank" rel="noopener noreferrer">{top.credit.author}</a> on Flickr,{" "}
-        <a href={main.credit.licenseUrl} target="_blank" rel="noopener noreferrer">{main.credit.license}</a>.
-      </p>
     </section>
   );
 }

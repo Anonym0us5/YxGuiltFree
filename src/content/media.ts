@@ -10,8 +10,6 @@ export interface Media {
   poster?: string;
   w: number;
   h: number;
-  /** Required attribution for licensed (non-brand) photos. */
-  credit?: { author: string; url: string; license: string; licenseUrl: string };
 }
 
 const m = (src: string, alt: string, w = 720, h = 880, poster?: string): Media => ({ src: `/media/${src}`, alt, w, h, poster: poster && `/media/${poster}` });
@@ -39,17 +37,8 @@ export const media = {
   headsUp: m("sign-3.webp", "Y's illustrated 'Heads up!' wall sign about seating", 900, 1124),
   mascot: m("mascot.webp", "Y × GuiltFree's logo artwork: an orange y with its pink sunglasses-wearing friend on a checkerboard floor", 1080, 1080),
 
-  /*
-   * Stand-in food photography. No photo of Zaki's Baingan Fries was supplied, so these are
-   * Creative Commons photos of eggplant fries from elsewhere, shown with attribution and a
-   * clear "representative photo" note. Replace with Y's own photos before launch.
-   */
-  friesMain: {
-    ...m("fries-main.webp", "Crumb-coated eggplant fries in an enamel dish beside a pot of dip", 844, 555),
-    credit: { author: "whatleydude", url: "https://www.flickr.com/photos/whatleydude/5694185679/", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-  },
-  friesTop: {
-    ...m("fries-top.webp", "Golden panko-crusted eggplant fries on rocket with a creamy dip, from above", 760, 760),
-    credit: { author: "Gary Soup", url: "https://www.flickr.com/photos/garysoup/30269488993/", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-  },
+  // Food photography from Unsplash (Unsplash License: free to use, no attribution required).
+  // Swap for Y's own photos of Zaki's Baingan Fries when available.
+  friesMain: m("fries-main.webp", "Golden fries topped with grated cheese and herbs in a paper-lined wire basket", 1100, 1375),
+  friesTop: m("fries-top.webp", "Seasoned golden fries with a pot of ketchup", 800, 800),
 } as const;
