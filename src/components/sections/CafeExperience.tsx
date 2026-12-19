@@ -49,7 +49,7 @@ export function CafeExperience() {
 
       <div className="cafe2-board">
         <figure className="c2-card c2-video" data-rot="-2">
-          <LoopVideo className="c2-media" src={media.karaoke.src} poster={media.karaoke.poster} label={media.karaoke.alt} />
+          <LoopVideo className="c2-media" src={media.karaoke.src} webm={media.karaoke.webm} poster={media.karaoke.poster} label={media.karaoke.alt} />
           <figcaption>mic nights</figcaption>
         </figure>
         <figure className="c2-card c2-sign" data-rot="3">

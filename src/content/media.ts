@@ -8,6 +8,8 @@ export interface Media {
   src: string;
   alt: string;
   poster?: string;
+  /** Smaller VP9 version, tried before the MP4 where it exists. */
+  webm?: string;
   w: number;
   h: number;
 }
@@ -15,10 +17,10 @@ export interface Media {
 const m = (src: string, alt: string, w = 720, h = 880, poster?: string): Media => ({ src: `/media/${src}`, alt, w, h, poster: poster && `/media/${poster}` });
 
 export const media = {
-  drinksReel: m("drinks-reel.mp4", "A reel of iced drinks at Y, each wearing an orange Y charm", 600, 734, "drinks-reel-poster.webp"),
-  pourOver: m("pour-over.mp4", "A barista making pour-over coffee behind the counter", 1280, 720, "pour-over-poster.webp"),
+  drinksReel: { ...m("drinks-reel.mp4", "A reel of iced drinks at Y, each wearing an orange Y charm", 600, 734, "drinks-reel-poster.webp"), webm: "/media/drinks-reel.webm" },
+  pourOver: { ...m("pour-over.mp4", "A barista making pour-over coffee behind the counter", 960, 540, "pour-over-poster.webp"), webm: "/media/pour-over.webm" },
   weddingCart: m("wedding-cart.mp4", "Y's coffee station at a wedding, with guests in festive dress", 600, 774, "wedding-cart-poster.webp"),
-  karaoke: m("karaoke.mp4", "A guest singing into a microphone at a busy evening event", 540, 960, "karaoke-poster.webp"),
+  karaoke: { ...m("karaoke.mp4", "A guest singing into a microphone at a busy evening event", 480, 854, "karaoke-poster.webp"), webm: "/media/karaoke.webm" },
 
   heroLatte: m("hero-latte.webp", "Y's iced latte with its orange lid and leather Y charm", 567, 718),
   cupsCharms: m("cups-charms.webp", "A barista holding two iced coffees with orange Y lids and leather Y charms", 1080, 1440),

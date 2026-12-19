@@ -21,7 +21,7 @@ export function BaristaFilm() {
   return (
     <section ref={root} className="film" aria-labelledby="film-title">
       <div className="film-frame">
-        <LoopVideo className="film-video" src={media.pourOver.src} poster={media.pourOver.poster} label={media.pourOver.alt} />
+        <LoopVideo className="film-video" src={media.pourOver.src} webm={media.pourOver.webm} poster={media.pourOver.poster} label={media.pourOver.alt} />
         <div className="film-shade" aria-hidden />
         <h2 id="film-title" className="film-title">
           <span className="ln"><span>Slow pours.</span></span>

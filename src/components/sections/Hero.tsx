@@ -189,7 +189,7 @@ export function Hero() {
             {/* the poster paints immediately; the clip loads after the page and fades in once playing */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hc-poster" src={media.drinksReel.poster} alt="" width={600} height={734} fetchPriority="high" />
-            <LoopVideo className="hc-video" src={media.drinksReel.src} label={media.drinksReel.alt} deferUntilLoad />
+            <LoopVideo className="hc-video" src={media.drinksReel.src} webm={media.drinksReel.webm} label={media.drinksReel.alt} priority />
           </div>
           <div className="hc-latte-wrap">
             <span className="hc-latte-shadow" aria-hidden />

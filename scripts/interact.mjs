@@ -79,10 +79,10 @@ async function newPage(opts = {}) {
   await p.getByRole("button", { name: "Close menu" }).click();
 
   // --- Real media present and loading
-  const vids = await p.evaluate(() => [...document.querySelectorAll("video")].map((v) => v.getAttribute("src")));
+  const vids = await p.evaluate(() => [...document.querySelectorAll("video")].map((v) => [...v.querySelectorAll("source")].map((x) => x.getAttribute("src")).join("+")));
   ok("4 brand videos on page", vids.length === 4, vids.join(","));
   const okMedia = await p.evaluate(async () => {
-    const urls = [...new Set([...document.querySelectorAll("img[src^='/media'], video[src^='/media'], video[poster]")].flatMap((e) => [e.getAttribute("src"), e.getAttribute("poster")]).filter(Boolean))];
+    const urls = [...new Set([...document.querySelectorAll("img[src^='/media'], video source[src^='/media'], video[poster]")].flatMap((e) => [e.getAttribute("src"), e.getAttribute("poster")]).filter(Boolean))];
     const res = await Promise.all(urls.map((u) => fetch(u, { method: "HEAD" }).then((r) => r.ok)));
     return { n: urls.length, bad: urls.filter((_, i) => !res[i]) };
   });
