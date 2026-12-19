@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# deployment and secrets
+.vercel
+.env*
+
+# raw source downloads (the site uses the optimized copies in public/media)
+content/
+
+# internal brief and old screenshot rounds
+CLAUDE.md
+docs/screenshots/v1/
+docs/screenshots/v2/
+docs/screenshots/test-*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
